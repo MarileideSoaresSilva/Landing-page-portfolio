@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluções Web & IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cor-primaria: #339933;
+            --cor-secundaria: #d6d6c2;
+            --cor-texto: #2c2c2c;
+            --cor-texto-claro: #666;
+            --cor-branco: #ffffff;
+            --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --sombra-hover: 0 8px 24px rgba(51, 153, 51, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--cor-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* MENU */
+        .menu {
+            background: var(--cor-branco);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--cor-primaria);
+        }
+
+        .menu-nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .menu-nav a {
+            text-decoration: none;
+            color: var(--cor-texto);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .menu-nav a:hover {
+            color: var(--cor-primaria);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--cor-primaria);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            background: linear-gradient(135deg, rgba(214, 214, 194, 0.3) 0%, rgba(51, 153, 51, 0.1) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--cor-primaria);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--cor-texto);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primario {
+            background: var(--cor-primaria);
+            color: var(--cor-branco);
+        }
+
+        .btn-primario:hover {
+            background: #2d8529;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(51, 153, 51, 0.3);
+        }
+
+        .btn-secundario {
+            background: transparent;
+            color: var(--cor-primaria);
+            border: 2px solid var(--cor-primaria);
+        }
+
+        .btn-secundario:hover {
+            background: var(--cor-primaria);
+            color: var(--cor-branco);
+            transform: translateY(-2px);
+        }
+
+        /* SEÇÕES */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .secao-clara {
+            background: var(--cor-branco);
+        }
+
+        .secao-escura {
+            background: var(--cor-secundaria);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--cor-primaria);
+            font-weight: 700;
+        }
+
+        /* PORTFÓLIO */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--cor-branco);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--sombra-card);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-hover);
+            border-color: var(--cor-primaria);
+        }
+
+        .card h3 {
+            color: var(--cor-primaria);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--cor-texto-claro);
+            line-height: 1.7;
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-numero {
+            display: inline-block;
+            background: var(--cor-primaria);
+            color: var(--cor-branco);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .btn-github {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: #2c2c2c;
+            color: var(--cor-branco);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        .btn-github:hover {
+            background: #1a1a1a;
+            transform: translateX(3px);
+        }
+
+        .btn-github svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* DEPOIMENTOS */
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .depoimento-card {
+            background: var(--cor-branco);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--sombra-card);
+            border-left: 4px solid var(--cor-primaria);
+            transition: all 0.3s;
+        }
+
+        .depoimento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .depoimento-card blockquote {
+            font-style: italic;
+            color: var(--cor-texto);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .depoimento-autor {
+            font-weight: bold;
+            color: var(--cor-primaria);
+        }
+
+        .casos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .caso-card {
+            background: var(--cor-branco);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--sombra-card);
+            transition: all 0.3s;
+        }
+
+        .caso-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .caso-tag {
+            display: inline-block;
+            background: var(--cor-secundaria);
+            color: var(--cor-primaria);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .caso-item {
+            margin: 0.8rem 0;
+        }
+
+        .caso-label {
+            font-weight: bold;
+            color: var(--cor-primaria);
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--cor-branco);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--sombra-card);
+            overflow: hidden;
+        }
+
+        .faq-pergunta {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--cor-primaria);
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .faq-pergunta:hover {
+            background: rgba(51, 153, 51, 0.05);
+        }
+
+        .faq-icone {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.ativo .faq-icone {
+            transform: rotate(180deg);
+        }
+
+        .faq-resposta {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+
+        .faq-item.ativo .faq-resposta {
+            max-height: 500px;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        .faq-resposta p {
+            color: var(--cor-texto-claro);
+            line-height: 1.7;
+        }
+
+        /* CONTATO */
+        .contato-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, #2d8529 100%);
+            color: var(--cor-branco);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(51, 153, 51, 0.3);
+        }
+
+        .contato-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contato-card p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-whatsapp {
+            background: var(--cor-branco);
+            color: var(--cor-primaria);
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* RODAPÉ */
+        footer {
+            background: #2c2c2c;
+            color: var(--cor-branco);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-secao h4 {
+            color: var(--cor-primaria);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-secao p,
+        .footer-secao a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-secao a:hover {
+            color: var(--cor-primaria);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .cta-final {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .menu-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--cor-branco);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            .menu-nav.ativo {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .titulo-secao {
+                font-size: 2rem;
+            }
+
+            .portfolio-grid,
+            .depoimentos-grid,
+            .casos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contato-card {
+                padding: 2rem;
+            }
+
+            .contato-card h3 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <div class="menu-container">
+            <div class="logo">Web & IA</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="menu-nav" id="menuNav">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#depoimentos1">Depoimentos</a></li>
+                <li><a href="#depoimentos2">Casos</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content fade-in-up">
+            <h1>Soluções Web e IA que vendem por você.</h1>
+            <p>Sites rápidos, automações inteligentes e agentes de IA que capturam leads, reduzem custos e escalam seu negócio — sem complicação.</p>
+            <div class="hero-buttons">
+                <a href="#contato" class="btn btn-primario">Quero um projeto agora</a>
+                <a href="https://wa.me/5500000000000" class="btn btn-secundario" target="_blank">Fale no WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section class="secao-clara" id="portfolio">
+        <div class="container">
+            <h2 class="titulo-secao">Projetos que geram resultado</h2>
+            <div class="portfolio-grid">
+                <div class="card">
+                    <div class="card-numero">1</div>
+                    <h3>Menu Online para Restaurante</h3>
+                    <p><strong>Cardápio digital</strong> com pedidos via WhatsApp/QR Code, fotos otimizadas e cupons. Aumento médio de conversão e ticket por pedido.</p>
+                    <a href="#" class="btn-github" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Ver no GitHub
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-numero">2</div>
+                    <h3>Landing Page de Alta Conversão</h3>
+                    <p><strong>LP enxuta</strong>, copy orientada a ação, prova social e integração com e-mail/CRM. Foco em leads qualificados.</p>
+                    <a href="#" class="btn-github" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Ver no GitHub
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-numero">3</div>
+                    <h3>Site Institucional Profissional</h3>
+                    <p><strong>Site rápido e seguro</strong>, SEO on-page, blog, formulários e chat. Pronto para tráfego pago e orgânico.</p>
+                    <a href="#" class="btn-github" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Ver no GitHub
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-numero">4</div>
+                    <h3>Automação + Agente de IA</h3>
+                    <p><strong>Atendimento 24/7</strong>, qualificação de leads, agendamento automático e integração com ferramentas (CRM, planilhas, WhatsApp).</p>
+                    <a href="#" class="btn-github" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Ver no GitHub
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-numero">5</div>
+                    <h3>Sistema de Controle de Estoque</h3>
+                    <p><strong>Gestão completa de estoque</strong> com entrada, saída, relatórios em tempo real e alertas de baixa. Integração com vendas e fornecedores.</p>
+                    <a href="#" class="btn-github" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Ver no GitHub
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-numero">6</div>
+                    <h3>Dashboard de Analytics</h3>
+                    <p><strong>Painel inteligente</strong> com métricas de negócio, visualizações interativas, insights automáticos e integração com Google Analytics e CRM.</p>
+                    <a href="#" class="btn-github" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Ver no GitHub
+                    </a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#contato" class="btn btn-primario">Ver mais cases</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS 1 -->
+    <section class="secao-escura" id="depoimentos1">
+        <div class="container">
+            <h2 class="titulo-secao">O que clientes falam</h2>
+            <div class="depoimentos-grid">
+                <div class="depoimento-card">
+                    <blockquote>"Em 2 semanas, nossa LP dobrou a taxa de conversão."</blockquote>
+                    <div class="depoimento-autor">— Mariana, Educação</div>
+                </div>
+                <div class="depoimento-card">
+                    <blockquote>"O agente de IA tirou 60% das dúvidas sem equipe humana."</blockquote>
+                    <div class="depoimento-autor">— Carlos, Serviços</div>
+                </div>
+                <div class="depoimento-card">
+                    <blockquote>"O cardápio digital aumentou o ticket médio em 22%."</blockquote>
+                    <div class="depoimento-autor">— Ana, Restaurante</div>
+                </div>
+                <div class="depoimento-card">
+                    <blockquote>"Site novo, SEO básico e já subimos no Google."</blockquote>
+                    <div class="depoimento-autor">— Rafael, Saúde</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS 2 (CASOS) -->
+    <section class="secao-clara" id="depoimentos2">
+        <div class="container">
+            <h2 class="titulo-secao">Resultados em contexto</h2>
+            <div class="casos-grid">
+                <div class="caso-card">
+                    <div class="caso-tag">Caso 1 — Restaurante Local</div>
+                    <div class="caso-item">
+                        <span class="caso-label">Desafio:</span> pedidos manuais, erros e fila.
+                    </div>
+                    <div class="caso-item">
+                        <span class="caso-label">Solução:</span> <strong>menu online + WhatsApp automático</strong>.
+                    </div>
+                    <div class="caso-item">
+                        <span class="caso-label">Resultado:</span> mais pedidos em horário de pico e menos atrasos.
+                    </div>
+                </div>
+                <div class="caso-card">
+                    <div class="caso-tag">Caso 2 — Infoprodutor</div>
+                    <div class="caso-item">
+                        <span class="caso-label">Desafio:</span> lead caro e abandono.
+                    </div>
+                    <div class="caso-item">
+                        <span class="caso-label">Solução:</span> <strong>LP com prova social + pixels + e-mail</strong>.
+                    </div>
+                    <div class="caso-item">
+                        <span class="caso-label">Resultado:</span> CPL caiu e lista dobrou em 30 dias.
+                    </div>
+                </div>
+                <div class="caso-card">
+                    <div class="caso-tag">Caso 3 — Clínica</div>
+                    <div class="caso-item">
+                        <span class="caso-label">Desafio:</span> agendamento confuso.
+                    </div>
+                    <div class="caso-item">
+                        <span class="caso-label">Solução:</span> <strong>agente de IA</strong> para triagem e marcação.
+                    </div>
+                    <div class="caso-item">
+                        <span class="caso-label">Resultado:</span> aumento de consultas sem aumentar equipe.
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="#contato" class="btn btn-primario">Quero replicar esse resultado</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="secao-escura" id="faq">
+        <div class="container">
+            <h2 class="titulo-secao">Perguntas Frequentes</h2>
+            <div class="faq-container">
+                <div class="faq-item ativo">
+                    <div class="faq-pergunta" onclick="toggleFaq(this)">
+                        <span>Como funciona o processo?</span>
+                        <span class="faq-icone">▼</span>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>1) Diagnóstico rápido → 2) Proposta objetiva → 3) Execução ágil → 4) Medição e ajustes.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item ativo">
+                    <div class="faq-pergunta" onclick="toggleFaq(this)">
+                        <span>Em quanto tempo vai ao ar?</span>
+                        <span class="faq-icone">▼</span>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>Projetos enxutos: <strong>7–15 dias</strong>. Projetos completos: <strong>2–6 semanas</strong>, conforme escopo.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item ativo">
+                    <div class="faq-pergunta" onclick="toggleFaq(this)">
+                        <span>Vocês integram com minhas ferramentas?</span>
+                        <span class="faq-icone">▼</span>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>Sim. Trabalhamos com <strong>CRM, WhatsApp, e-mail, planilhas, ERPs</strong> e APIs comuns.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item ativo">
+                    <div class="faq-pergunta" onclick="toggleFaq(this)">
+                        <span>E se eu não gostar?</span>
+                        <span class="faq-icone">▼</span>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>Inclui <strong>rodadas de ajustes</strong>, conforme proposta. Com foco total na entregar valor.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item ativo">
+                    <div class="faq-pergunta" onclick="toggleFaq(this)">
+                        <span>Tenho suporte depois?</span>
+                        <span class="faq-icone">▼</span>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>Temos planos de <strong>suporte com evolução contínua</strong> disponíveis.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item ativo">
+                    <div class="faq-pergunta" onclick="toggleFaq(this)">
+                        <span>Qual investimento?</span>
+                        <span class="faq-icone">▼</span>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>As propostas são <strong>modulares</strong>: começamos enxuto e escalamos com o retorno.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="secao-clara" id="contato">
+        <div class="container">
+            <div class="contato-card">
+                <h3>Pronto para transformar seu negócio?</h3>
+                <p>Entre em contato e receba uma proposta personalizada em até 24 horas.</p>
+                <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20saber%20mais%20sobre%20soluções%20web%20e%20IA" class="btn-whatsapp" target="_blank">💬 Falar no WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-secao">
+                <h4>Soluções Web & IA</h4>
+                <p>Performance, automação e crescimento para o seu negócio digital.</p>
+            </div>
+            <div class="footer-secao">
+                <h4>Contato</h4>
+                <a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a>
+                <a href="mailto:contato@exemplo.com">E-mail</a>
+                <a href="#" target="_blank">LinkedIn</a>
+            </div>
+            <div class="footer-secao">
+                <h4>Links</h4>
+                <a href="#inicio">Início</a>
+                <a href="#portfolio">Portfólio</a>
+                <a href="#depoimentos1">Depoimentos</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-secao">
+                <h4>Políticas</h4>
+                <a href="#">Privacidade</a>
+                <a href="#">Termos de Uso</a>
+            </div>
+        </div>
+        <div class="cta-final">
+            <a href="#contato" class="btn btn-primario">Solicitar proposta em 2 minutos</a>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 • Soluções Web & IA • Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle Menu Mobile
+        function toggleMenu() {
+            const menuNav = document.getElementById('menuNav');
+            menuNav.classList.toggle('ativo');
+        }
+
+        // Toggle FAQ
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('ativo');
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Fechar menu mobile após clicar
+                    document.getElementById('menuNav').classList.remove('ativo');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
